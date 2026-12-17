@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تطبيق الأوائل … تنزيل</title>
+<meta name="description" content="حمّل تطبيق مكتبة الأوائل لأجهزة أندرويد … آخر نسخة دايمًا.">
+<meta name="theme-color" content="#3A2314">
+<link rel="icon" href="icon.png">
+<style>
+  :root{
+    --brown:#3A2314; --brown-2:#5A3A22; --cream:#FCF7ED; --cream-2:#F5EADB;
+    --gold:#E8C877; --gold-deep:#C9993F; --gold-text:#B8862F; --line:#E7D6B8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream); color:var(--brown);
+    font-family:"Segoe UI","Noto Kufi Arabic","Cairo",Tahoma,Arial,sans-serif;
+    min-height:100dvh; display:flex; flex-direction:column; align-items:center;
+    padding:22px 16px 30px; -webkit-tap-highlight-color:transparent;
+  }
+  .wrap{width:100%; max-width:520px; display:flex; flex-direction:column; align-items:center; gap:16px}
+  .logo{width:min(64vw,240px); height:auto; display:block}
+  .card{
+    width:100%; background:#fff; border:1.5px solid var(--line); border-radius:26px;
+    padding:20px 18px 22px; box-shadow:0 10px 26px rgba(58,35,20,.08);
+    display:flex; flex-direction:column; align-items:center; gap:14px;
+  }
+  h1{font-size:22px; margin:0; letter-spacing:0}
+  .sub{margin:0; font-size:14px; color:#6B5A45; text-align:center; line-height:1.7}
+  .facts{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; width:100%}
+  .fact{
+    background:var(--cream-2); border:1px solid var(--line); border-radius:14px;
+    padding:8px 12px; font-size:13px; display:flex; flex-direction:column; align-items:center; gap:2px; min-width:96px;
+  }
+  .fact b{font-size:15px}
+  .fact span{font-size:11px; color:#7A6850}
+  .btn{
+    width:100%; display:flex; align-items:center; justify-content:center; gap:10px;
+    background:linear-gradient(180deg,#EBCB82,#D9AE55); color:var(--brown);
+    border:2px solid var(--gold-deep); border-radius:18px; padding:16px 18px;
+    font-size:19px; font-weight:800; text-decoration:none; min-height:58px;
+    box-shadow:0 6px 0 #B98F35; transition:transform .06s ease, box-shadow .06s ease;
+  }
+  .btn:active{transform:translateY(3px); box-shadow:0 3px 0 #B98F35}
+  .btn svg{width:24px;height:24px;flex:0 0 24px}
+  .btn.disabled{opacity:.55; pointer-events:none; box-shadow:0 6px 0 #D8C7A6}
+  .hint{font-size:12.5px; color:#7A6850; text-align:center; line-height:1.7; margin:0}
+  .hint a{color:var(--gold-text); font-weight:700; text-decoration:none}
+  .foot{margin-top:6px; font-size:13px; color:var(--gold-text); font-weight:800}
+  .steps{width:100%; display:flex; flex-direction:column; gap:8px; margin-top:2px}
+  .step{display:flex; gap:10px; align-items:flex-start; font-size:13px; color:#5A4A38; line-height:1.6}
+  .num{
+    flex:0 0 22px; height:22px; border-radius:50%; background:var(--brown); color:var(--gold);
+    font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center
+  }
+  .err{color:#A33; font-size:13px}
+  @media (min-width:720px){
+    body{padding-top:36px}
+    .wrap{max-width:640px; gap:20px}
+    .card{padding:26px 28px 28px; gap:16px}
+    h1{font-size:26px}
+    .sub{font-size:15px}
+    .btn{font-size:21px; min-height:64px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="logo.png" alt="مكتبة الأوائل … لتكون من الأوائل">
+
+  <div class="card">
+    <h1>تطبيق الأوائل</h1>
+    <p class="sub">كل كتبك ومذكراتك ومراجعاتك في تطبيق واحد.<br>اضغط الزر وهينزل لك آخر نسخة على طول.</p>
+
+    <div class="facts">
+      <div class="fact"><b id="ver">…</b><span>النسخة</span></div>
+      <div class="fact"><b id="date">…</b><span>تاريخ النشر</span></div>
+      <div class="fact"><b id="size">…</b><span>حجم الملف</span></div>
+    </div>
+
+    <a class="btn disabled" id="dl" href="#" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/>
+      </svg>
+      <span id="dlText">تنزيل التطبيق</span>
+    </a>
+
+    <p class="hint" id="hint">بيتنزّل ملف التطبيق (APK) … التطبيق لأجهزة أندرويد.</p>
+
+    <div class="steps">
+      <div class="step"><span class="num">١</span><span>اضغط «تنزيل التطبيق».</span></div>
+      <div class="step"><span class="num">٢</span><span>لو الجهاز سأل «السماح بتثبيت التطبيقات من هذا المصدر؟» اختار «سماح».</span></div>
+      <div class="step"><span class="num">٣</span><span>افتح الملف اللي نزل وكمّل التثبيت.</span></div>
+    </div>
+
+    <p class="hint"><a href="https://github.com/Alawael-Library/Al-Awael-App/releases" rel="noopener">كل النسخ السابقة</a></p>
+  </div>
+
+  <div class="foot">لتكون من الأوائل</div>
+</div>
+
+<script>
+(function(){
+  var API = "https://api.github.com/repos/Alawael-Library/Al-Awael-App/releases/latest";
+  var ver = document.getElementById("ver"),
+      date = document.getElementById("date"),
+      size = document.getElementById("size"),
+      dl = document.getElementById("dl"),
+      hint = document.getElementById("hint"),
+      dlText = document.getElementById("dlText");
+
+  function mb(bytes){
+    if(!bytes) return "…";
+    var m = bytes / 1048576;
+    return (m >= 10 ? m.toFixed(1) : m.toFixed(2)) + " ميجا";
+  }
+  function arDate(iso){
+    if(!iso) return "…";
+    try{
+      var d = new Date(iso);
+      var f = new Intl.DateTimeFormat("ar-EG", {day:"numeric", month:"long", year:"numeric"});
+      return f.format(d);
+    }catch(e){ return iso.slice(0,10); }
+  }
+  function fail(msg){
+    ver.textContent = "…"; date.textContent = "…"; size.textContent = "…";
+    hint.className = "err";
+    hint.textContent = msg;
+    dlText.textContent = "افتح صفحة الإصدارات";
+    dl.href = "https://github.com/Alawael-Library/Al-Awael-App/releases";
+    dl.classList.remove("disabled");
+  }
+
+  fetch(API, {headers:{"Accept":"application/vnd.github+json"}})
+    .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function(rel){
+      var apk = null;
+      (rel.assets || []).forEach(function(a){
+        if(!apk && /\.apk$/i.test(a.name)) apk = a;
+      });
+      if(!apk && rel.assets && rel.assets.length) apk = rel.assets[0];
+      ver.textContent = (rel.tag_name || "").replace(/^v/, "") || "…";
+      date.textContent = arDate(rel.published_at);
+      size.textContent = apk ? mb(apk.size) : "…";
+      if(apk){
+        dl.href = apk.browser_download_url;
+        dl.setAttribute("download", "");
+        dl.classList.remove("disabled");
+        dlText.textContent = "تنزيل التطبيق";
+      } else {
+        fail("مفيش ملف تنزيل في آخر نسخة … جرّب صفحة الإصدارات.");
+      }
+    })
+    .catch(function(){
+      fail("تعذّر قراءة بيانات آخر نسخة … استخدم صفحة الإصدارات.");
+    });
+})();
+</script>
+</body>
+</html>
